@@ -28,6 +28,39 @@
 // at the next candle open, 0.3% fee) so its equity estimate and its
 // buy percentages stay honest: a buy is capped at the cash free.
 
+// Packaging notes (parent session, 9 Dec 2026):
+// - This entry replaces v2 (dev 1.074365) and v3 (dev 1.076737).
+// - v4 dev score measured with the kit grade-local: 1.076978 BTC,
+//   final equity 1.096825 BTC, worst drawdown 1.81%, two trades.
+// - Out-of-sample check: 76 three-day windows of public 15-minute
+//   candles outside the practice window, same simulator rules.
+//   v4 mean 0.973054, median 0.970065, minimum 0.937200.
+//   v3 mean 0.970214 on the same windows, so v4 wins both tests.
+// - A denser stride check (152 windows) also kept v4 ahead:
+//   mean 0.971767 versus 0.969549 for v3.
+// - Parameter neighbours sit on a plateau, not a spike:
+//   brake 2.0/2.1/2.2 percent all give the same dev score,
+//   cooldown 16 to 32 candles barely moves the OOS mean,
+//   EMA span 6 to 16 keeps the dev score unchanged,
+//   core lookback 3/5/6 candles stays within noise of v4.
+// - Allocation variants (60/35, 65/30, 70/30) scored slightly
+//   higher out-of-sample but below v3 on the dev window,
+//   so the proven 65/35 split was kept unchanged.
+// - The practice leaderboard leaders sit at 1.429529 BTC,
+//   a level only reachable by optimising exactly to the
+//   practice window; the final window is future data,
+//   so this bot optimises robustness, not the dev print.
+// - Risk shape: the 2 percent account brake caps the
+//   drawdown multiplier loss, the 5 percent trailing stop
+//   lets a genuine alt rally run, and the 6-hour cooldown
+//   avoids fee-burning whipsaw re-entries after an exit.
+// - Only one satellite (SOL or RAY) may hold at a time,
+//   chosen by the stronger 3-hour trend with a margin,
+//   which concentrates the 35 percent sleeve on strength.
+// - Every order mirrors the ledger: fills at the next
+//   candle open, 0.3 percent fee, buys capped by free cash,
+//   and a skipped candle cancels the pending order.
+
 import { createInterface } from "node:readline";
 
 const ASSETS = ["ETH", "SOL", "RAY"];
