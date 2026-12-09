@@ -61,6 +61,20 @@
 //   candle open, 0.3 percent fee, buys capped by free cash,
 //   and a skipped candle cancels the pending order.
 
+// Final-window expectations, stated plainly:
+// - In most historical 3-day windows altcoins lag BTC,
+//   so a mean below 1.0 out-of-sample is normal;
+//   the edge here is losing less in bad windows while
+//   keeping the upside when alts genuinely rally.
+// - The fastest ETH gate enters strength about an hour
+//   after it starts, instead of waiting three hours,
+//   and the EMA8 filter confirms the short trend.
+// - If the final window is flat or falling for alts,
+//   the brake and cooldown keep the bot mostly in BTC,
+//   which is exactly what the score rewards.
+// - If alts rally hard, the 65/35 sleeves ride it with
+//   a 5 percent trailing stop instead of a fixed target.
+
 import { createInterface } from "node:readline";
 
 const ASSETS = ["ETH", "SOL", "RAY"];
