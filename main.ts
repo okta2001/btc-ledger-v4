@@ -75,6 +75,9 @@
 // - If alts rally hard, the 65/35 sleeves ride it with
 //   a 5 percent trailing stop instead of a fixed target.
 
+// Submitted as the strongest proven version on 9 Dec 2026,
+// ahead of the 11 Dec deadline and the 11-14 Dec final window.
+
 import { createInterface } from "node:readline";
 
 const ASSETS = ["ETH", "SOL", "RAY"];
